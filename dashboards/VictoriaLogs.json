@@ -1,0 +1,362 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "description": "Dashboard to explore Victoria Logs",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "links": [
+    {
+      "asDropdown": false,
+      "icon": "bolt",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": true,
+      "title": "View In Explore",
+      "tooltip": "",
+      "type": "link",
+      "url": "/explore?schemaVersion=1&panes={\"a\":{\"datasource\":\"${DS_VICTORIALOGS:raw}\",\"queries\":[{\"refId\":\"A\",\"expr\":\"application:${app:raw} environment:${env:raw} logger:~\\\"^(${logger:pipe})$\\\" level:~\\\"^(${level:pipe})$\\\" ${query:raw}\",\"datasource\":{\"type\":\"victoriametrics-logs-datasource\",\"uid\":\"${DS_VICTORIALOGS:raw}\"},\"editorMode\":\"code\",\"queryType\":\"instant\"}],\"range\":{\"from\":\"now-30m\",\"to\":\"now\"},\"panelsState\":{\"logs\":{\"sortOrder\":\"Ascending\"}},\"compact\":false}}&orgId=1"
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": false,
+      "tags": [],
+      "targetBlank": true,
+      "title": "Learn LogsQL",
+      "tooltip": "",
+      "type": "link",
+      "url": "https://docs.victoriametrics.com/victorialogs/logsql/"
+    }
+  ],
+  "panels": [
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "PD775F2863313E6C7"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "bars",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "legend": {
+          "calcs": [
+            "sum"
+          ],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.4.5",
+      "targets": [
+        {
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "PD775F2863313E6C7"
+          },
+          "editorMode": "code",
+          "expr": "application:\"$app\" environment:\"$env\" logger:\"$logger\" level:\"$level\" $query | stats count()",
+          "legendFormat": "All",
+          "queryType": "statsRange",
+          "refId": "A"
+        }
+      ],
+      "title": "Logs for ${app} ${env}",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "PD775F2863313E6C7"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 23,
+        "w": 24,
+        "x": 0,
+        "y": 6
+      },
+      "id": 1,
+      "options": {
+        "dedupStrategy": "none",
+        "enableInfiniteScrolling": false,
+        "enableLogDetails": true,
+        "prettifyLogMessage": false,
+        "showCommonLabels": false,
+        "showControls": false,
+        "showLabels": false,
+        "showTime": true,
+        "sortOrder": "Descending",
+        "unwrappedColumns": false,
+        "wrapLogMessage": false
+      },
+      "pluginVersion": "12.4.5",
+      "targets": [
+        {
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "PD775F2863313E6C7"
+          },
+          "editorMode": "code",
+          "expr": "application:\"$app\" environment:\"$env\" logger:\"$logger\" level:\"$level\" $query | sort desc | limit $limit",
+          "queryType": "range",
+          "refId": "A"
+        }
+      ],
+      "title": "Logs for ${app} ${env}",
+      "type": "logs"
+    }
+  ],
+  "preload": false,
+  "refresh": "",
+  "schemaVersion": 42,
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "text": "VictoriaLogs",
+          "value": "PD775F2863313E6C7"
+        },
+        "description": "Datasource for logs",
+        "includeAll": false,
+        "label": "Logs Datasource",
+        "name": "DS_VICTORIALOGS",
+        "options": [],
+        "query": "victoriametrics-logs-datasource",
+        "refresh": 1,
+        "regex": "",
+        "type": "datasource"
+      },
+      {
+        "current": {
+          "text": "BPMSoft",
+          "value": "BPMSoft"
+        },
+        "datasource": {
+          "type": "victoriametrics-logs-datasource",
+          "uid": "PD775F2863313E6C7"
+        },
+        "definition": "",
+        "includeAll": false,
+        "name": "app",
+        "options": [],
+        "query": {
+          "field": "application",
+          "limit": 0,
+          "query": "",
+          "refId": "VictoriaLogsVariableQueryEditor-VariableQuery",
+          "type": "fieldValue"
+        },
+        "refresh": 2,
+        "regex": "",
+        "regexApplyTo": "value",
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "text": "Production",
+          "value": "Production"
+        },
+        "datasource": {
+          "type": "victoriametrics-logs-datasource",
+          "uid": "PD775F2863313E6C7"
+        },
+        "definition": "application:$app",
+        "name": "env",
+        "options": [],
+        "query": {
+          "field": "environment",
+          "limit": 0,
+          "query": "application:$app",
+          "refId": "VictoriaLogsVariableQueryEditor-VariableQuery",
+          "type": "fieldValue"
+        },
+        "refresh": 2,
+        "regex": "",
+        "regexApplyTo": "value",
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "victoriametrics-logs-datasource",
+          "uid": "PD775F2863313E6C7"
+        },
+        "definition": "application:$app environment:$env",
+        "includeAll": true,
+        "name": "logger",
+        "options": [],
+        "query": {
+          "field": "logger",
+          "limit": 25,
+          "query": "application:$app environment:$env",
+          "refId": "VictoriaLogsVariableQueryEditor-VariableQuery",
+          "type": "fieldValue"
+        },
+        "refresh": 2,
+        "regex": "",
+        "regexApplyTo": "value",
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": ".*",
+        "current": {
+          "text": "ERROR",
+          "value": "ERROR"
+        },
+        "datasource": {
+          "type": "victoriametrics-logs-datasource",
+          "uid": "PD775F2863313E6C7"
+        },
+        "definition": "application:$app environment:$env logger:$logger",
+        "description": "",
+        "includeAll": true,
+        "name": "level",
+        "options": [],
+        "query": {
+          "field": "level",
+          "limit": 25,
+          "query": "application:$app environment:$env logger:$logger",
+          "refId": "VictoriaLogsVariableQueryEditor-VariableQuery",
+          "type": "fieldValue"
+        },
+        "refresh": 1,
+        "regex": "",
+        "regexApplyTo": "value",
+        "type": "query"
+      },
+      {
+        "current": {
+          "text": "50",
+          "value": "50"
+        },
+        "description": "",
+        "name": "limit",
+        "options": [],
+        "query": "50,100,250,500,1000",
+        "type": "custom",
+        "valuesFormat": "csv"
+      },
+      {
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "name": "query",
+        "options": [
+          {
+            "selected": true,
+            "text": "",
+            "value": ""
+          }
+        ],
+        "query": "",
+        "type": "textbox"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Логи приложений",
+  "uid": "bdpzp3w3jkt8ga",
+  "version": 61,
+  "weekStart": ""
+}
