@@ -133,3 +133,4 @@
 Импортировать в VictoriaLogs дашборд из файла **VictoriaLogs.json**, который находится в папке dashboards проекта. 
 Дашборд содержит готовые виджеты для анализа логов, включая фильтры по уровню логирования, пользователю, компоненту системы и времени события.
 
+![image01.png](https://github.com/codepapery/NLog.VictoriaLogs.BPMSoft/blob/master/dashboards/image01.png)
